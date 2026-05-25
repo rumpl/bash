@@ -1,0 +1,15 @@
+# Example: block destructive rm invocations.
+# Allow everything else by default.
+
+default allow
+
+# Block recursive rm in any form.
+deny rm -rf -r --recursive
+
+# Block shutdown/reboot entirely.
+deny shutdown
+deny reboot
+deny halt
+
+# Block --no-preserve-root on any command.
+deny * --no-preserve-root

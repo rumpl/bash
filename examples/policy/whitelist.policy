@@ -1,0 +1,16 @@
+# Example: deny-by-default whitelist for a restricted shell.
+# Only the explicitly listed commands are runnable.
+
+default deny
+
+allow ls    *
+allow cat   *
+allow echo  *
+allow pwd
+allow cd
+allow exit
+allow help
+allow grep  *
+allow head  *
+allow tail  *
+allow wc    *

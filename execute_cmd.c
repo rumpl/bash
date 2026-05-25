@@ -79,6 +79,7 @@ extern int errno;
 #include "trap.h"
 #include "pathexp.h"
 #include "hashcmd.h"
+#include "governance.h"
 
 #if defined (COND_COMMAND)
 #  include "test.h"
@@ -4642,6 +4643,18 @@ execute_simple_command (SIMPLE_COM *simple_command, int pipe_in, int pipe_out, i
     }
 
   lastarg = (char *)NULL;
+
+  /* Governance policy check. If denied, abort this command. */
+  if (governance_check_words (words, 0) == GOVERNANCE_DENY)
+    {
+      last_command_exit_value = EX_NOEXEC;
+      result = EX_NOEXEC;
+      set_pipestatus_from_exit (result);
+      dispose_words (words);
+      if (already_forked)
+        sh_exit (result);
+      return (result);
+    }
 
   begin_unwind_frame ("simple-command");
 
